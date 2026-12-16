@@ -48,5 +48,5 @@ jobs:
       - name: Verificar vulnerabilidades de seguridad
         run: |
           docker build -t practica:security docker/
-          docker scan --accept-license practica:security || (echo "Se encontraron vulnerabilidades de seguridad" && exit 1)
+          docker scan practica:security || (echo "Se encontraron vulnerabilidades de seguridad" && exit 1)
           echo "No se encontraron vulnerabilidades de seguridad"
