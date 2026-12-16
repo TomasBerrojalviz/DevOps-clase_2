@@ -38,3 +38,15 @@ jobs:
           sleep 3
           curl -f http://localhost:8080 > /dev/null || (echo "El contenedor no respondió correctamente" && exit 1)
           docker stop prueba
+  seguridad:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar el codigo
+        uses: actions/checkout@v4
+
+      - name: Verificar vulnerabilidades de seguridad
+        run: |
+          docker build -t practica:security docker/
+          docker scan practica:security || (echo "Se encontraron vulnerabilidades de seguridad" && exit 1)
+          echo "No se encontraron vulnerabilidades de seguridad"
