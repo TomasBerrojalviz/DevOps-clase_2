@@ -10,7 +10,7 @@
 FROM nginx:alpine
 
 # LABEL: metadatos de la imagen. No es obligatorio, pero es buena práctica.
-LABEL autor="TU NOMBRE"
+LABEL autor="Topy"
 LABEL descripcion="Landing estática de la práctica del Módulo 1"
 
 # COPY: copia archivos de tu máquina hacia adentro de la imagen.
